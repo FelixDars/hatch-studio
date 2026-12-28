@@ -1,0 +1,16 @@
+name: Site integrity
+on:
+  schedule:
+    - cron: '17 6,18 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check published HTML against approved SHA-256
+        run: |
+          set -eu
+          curl --proto '=https' --fail --silent --show-error --retry 3 --max-time 30 --max-filesize 5242880 https://felixdars.github.io/hatch-studio/ -o site.html
+          echo 'eb6149ecc7970511266b8f5c1365a2a7b80a6fe7dc02de87cafc85992f547f2c  site.html' | sha256sum --check
