@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "main",
+    "id": "8252d19598cb0ad828e92b180c7027df343c8b9d",
+    "version": "1.0.5",
+    "when": "2026-12-28T23:53:03+03:00",
+    "hashes": {
+      "index.html": "eb6149ecc7970511266b8f5c1365a2a7b80a6fe7dc02de87cafc85992f547f2c"
+    },
+    "commit": "https://github.com/FelixDars/hatch-studio/commit/8252d19598cb0ad828e92b180c7027df343c8b9d"
+  },
+  {
+    "kind": "main",
+    "id": "b1cd3db165ae98e97ee3add0ac4758cf251eb877",
+    "version": "1.0.5",
+    "when": "2026-12-31T16:37:27+03:00",
+    "hashes": {
+      "index.html": "40d6e663b5ad0d74b7c9d23e627ba5d6f062b16961b8d43fb93fd502f7fae3d0",
+      "site-integrity.yml": "b794d6eb496e0c1085399d1bb36fb11ee1d7a5981624811e7e7f1daf18e08d08"
+    },
+    "commit": "https://github.com/FelixDars/hatch-studio/commit/b1cd3db165ae98e97ee3add0ac4758cf251eb877"
+  },
+  {
+    "kind": "main",
+    "id": "64b51c3f5ec91ff7f3c9714ea58e6aed7fe7b869",
+    "version": "1.0.6",
+    "when": "2026-12-31T19:09:41+03:00",
+    "hashes": {
+      "index.html": "4b687cee4fa481a9ad2db809cdd5e8be73e4ff8b56e86717a1111e0f26f65493",
+      "LICENSE": "66552d203f3356e0a8d8e875bdf223a72373bac44a94a234dec70e84904c27ff",
+      "site-integrity.yml": "84a4591d2a51c770be4ba1cd104a1a54dcf73579f9a21cb27dd3323088028731"
+    },
+    "commit": "https://github.com/FelixDars/hatch-studio/commit/64b51c3f5ec91ff7f3c9714ea58e6aed7fe7b869"
+  },
+  {
+    "kind": "main",
+    "id": "1d98f2ba9131d733a5ae9c9d98573eef5daa90d4",
+    "version": "1.0.7",
+    "when": "2026-12-31T19:34:40+03:00",
+    "hashes": {
+      "index.html": "8bca9ac25fdb1ed03edd25d7d2d2bfb2a2d1854b0304e5773bbb3afd4e1f6bed",
+      "LICENSE": "66552d203f3356e0a8d8e875bdf223a72373bac44a94a234dec70e84904c27ff",
+      "site-integrity.yml": "731dacfc508815c2463fef3ed522c5e256aa065b2cbe70fa34c17c8d804bd217"
+    },
+    "commit": "https://github.com/FelixDars/hatch-studio/commit/1d98f2ba9131d733a5ae9c9d98573eef5daa90d4"
+  }
+]
