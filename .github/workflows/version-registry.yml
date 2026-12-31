@@ -1,0 +1,59 @@
+name: Version registry
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: version-registry
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Update versions.json in version-registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          ref=refs/remotes/origin/version-registry
+          parents=()
+          if git show-ref --verify --quiet "$ref"; then
+            git show "$ref:versions.json" > previous.json
+            parents=(-p "$ref")
+          fi
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          prior = pathlib.Path('previous.json')
+          old = json.loads(prior.read_bytes()) if prior.exists() else []
+          rows = []
+          for rev in git('log','--first-parent','--reverse','--format=%H','origin/main','--','index.html','LICENSE').decode().splitlines():
+              files = {}
+              for path in ['index.html','LICENSE','.github/workflows/site-integrity.yml']:
+                  if git('ls-tree',rev,'--',path):
+                      files[path.split('/')[-1]] = git('show',rev+':'+path)
+              if 'index.html' not in files:
+                  continue
+              match = re.search(rb"const studioVersion='([0-9.]+)'",files['index.html'])
+              rows.append(dict(kind='main',id=rev,version=match[1].decode() if match else 'unknown',
+                  when=git('show','-s','--format=%cI',rev).decode().strip(),
+                  hashes={k:hashlib.sha256(v).hexdigest() for k,v in files.items()},
+                  commit='https://github.com/FelixDars/hatch-studio/commit/'+rev))
+          if not rows or rows[:len(old)] != old:
+              raise SystemExit('Registry history mismatch')
+          pathlib.Path('versions.json').write_text(json.dumps(rows,indent=2)+'\n')
+          print(len(rows), 'versions, latest', rows[-1]['version'])
+          PY
+          if test -f previous.json && cmp -s previous.json versions.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add versions.json
+          commit=$(git commit-tree "$(git write-tree)" ${parents[@]+"${parents[@]}"} -m "Registry for $(git rev-parse origin/main)")
+          git push origin "$commit:refs/heads/version-registry"
