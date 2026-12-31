@@ -13,4 +13,4 @@ jobs:
         run: |
           set -eu
           curl --proto '=https' --fail --silent --show-error --retry 3 --max-time 30 --max-filesize 5242880 https://felixdars.github.io/hatch-studio/ -o site.html
-          echo 'eb6149ecc7970511266b8f5c1365a2a7b80a6fe7dc02de87cafc85992f547f2c  site.html' | sha256sum --check
+          echo '40d6e663b5ad0d74b7c9d23e627ba5d6f062b16961b8d43fb93fd502f7fae3d0  site.html' | sha256sum --check
