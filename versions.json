@@ -43,5 +43,17 @@
       "site-integrity.yml": "731dacfc508815c2463fef3ed522c5e256aa065b2cbe70fa34c17c8d804bd217"
     },
     "commit": "https://github.com/FelixDars/hatch-studio/commit/1d98f2ba9131d733a5ae9c9d98573eef5daa90d4"
+  },
+  {
+    "kind": "main",
+    "id": "2040ced5450cbaf3de124cf6a90ed984d358906b",
+    "version": "1.0.8",
+    "when": "2027-01-01T15:37:17+03:00",
+    "hashes": {
+      "index.html": "d1814defd1d3f05eb1e16a83124f281cdef6a04109062d074c113aa6f41e23ce",
+      "LICENSE": "66552d203f3356e0a8d8e875bdf223a72373bac44a94a234dec70e84904c27ff",
+      "site-integrity.yml": "de42844d5ad9abe91d959e35f8f284525ed140076682ddb1fca275c7931abd76"
+    },
+    "commit": "https://github.com/FelixDars/hatch-studio/commit/2040ced5450cbaf3de124cf6a90ed984d358906b"
   }
 ]
